@@ -1,10 +1,18 @@
-# Consistent hashing
+# Consistent hashing routing
 
 This exercise uses a circular mapping to allot lookup requests to servers. A request is allotted to the first virtual node clockwise from its hash position. If its hash is past the last position, the lookup goes back to the first one.
 
 Run the experiment from the repository root with `python3 "consistent hashing/constant_hashing.py"`.
 
 ## Interview questions
+
+### Modulo-based routing vs consistent hashing
+
+In modulo-based routing, I hash the request key and take the remainder after dividing by the number of servers. That remainder gives me the server index. If I add a fourth server, the divisor changes from 3 to 4, so many existing keys can get allotted to a different server. For example, a hash of 10 gives index 1 with three servers and index 2 with four.
+
+In consistent hashing, I place the servers' virtual nodes and the request hash on the same ring. I allot the request to the first virtual node clockwise from its hash. When I add a server, only the keys whose next clockwise node now belongs to the new server change owners.
+
+For example, suppose the ring has `10 → A`, `45 → B`, and `80 → C`. If I add `60 → D`, a request hash of `50` moves from C to D. A request hash of `42` still goes to B.
 
 ### Why does giving each physical server more virtual nodes make the load more even?
 
